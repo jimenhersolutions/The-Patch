@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Patch | Guelph Women's Boutique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        patch: {
+                            50: '#f2fcf5',
+                            100: '#e1f7e8',
+                            200: '#c3ebd2',
+                            300: '#95dcb0',
+                            400: '#5fc28a',
+                            500: '#39a66d',
+                            600: '#288556',
+                            700: '#236a47', // Primary Brand Color
+                            800: '#1f543b',
+                            900: '#1a4533',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Hide scrollbar for clean look in horizontally scrolling elements */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-patch-50 text-gray-800 antialiased font-sans">
+
+    <!-- Announcement Bar -->
+    <div class="bg-patch-800 text-white text-xs text-center py-2 tracking-widest uppercase">
+        Free Shipping in Guelph & Kitchener-Waterloo over $100
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-patch-100 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMenu()" class="text-patch-900 hover:text-patch-600 focus:outline-none">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center justify-center w-full md:w-auto md:justify-start absolute md:relative left-0 right-0 pointer-events-none md:pointer-events-auto">
+                    <a href="#" class="font-serif text-2xl md:text-3xl font-semibold text-patch-900 tracking-tight pointer-events-auto">
+                        The Patch<span class="text-patch-500">.</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#new-arrivals" class="text-gray-600 hover:text-patch-700 text-sm font-medium transition">New Arrivals</a>
+                    <a href="#collection" class="text-gray-600 hover:text-patch-700 text-sm font-medium transition">Collection</a>
+                    <a href="#about" class="text-gray-600 hover:text-patch-700 text-sm font-medium transition">Our Story</a>
+                    <a href="#visit" class="text-gray-600 hover:text-patch-700 text-sm font-medium transition">Visit Us</a>
+                </div>
+
+                <!-- Icons -->
+                <div class="flex items-center space-x-4 md:ml-4">
+                    <button class="text-gray-500 hover:text-patch-700 transition">
+                        <i data-lucide="search" class="h-5 w-5"></i>
+                    </button>
+                    <button class="text-gray-500 hover:text-patch-700 transition relative group" onclick="toggleCart()">
+                        <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-patch-600 text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-patch-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#new-arrivals" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-patch-700 hover:bg-patch-50">New Arrivals</a>
+                <a href="#collection" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-patch-700 hover:bg-patch-50">Collection</a>
+                <a href="#about" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-patch-700 hover:bg-patch-50">Our Story</a>
+                <a href="#visit" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-patch-700 hover:bg-patch-50">Visit Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative bg-patch-100 h-[80vh] flex items-center overflow-hidden">
+        <!-- Image Background -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2073&q=80" alt="Woman wearing green dress in nature" class="w-full h-full object-cover opacity-90">
+            <div class="absolute inset-0 bg-gradient-to-r from-patch-900/40 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full fade-in">
+            <div class="max-w-xl text-white">
+                <p class="text-sm uppercase tracking-widest font-semibold mb-3 text-patch-200">Established in Guelph, ON</p>
+                <h1 class="text-5xl md:text-6xl font-serif font-medium leading-tight mb-6">
+                    Curated Style for <br> <span class="italic text-patch-300">Natural Living</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-100 mb-8 font-light">
+                    Modern silhouettes meets sustainable fabrics. Discover the new seasonal collection inspired by the Royal City.
+                </p>
+                <a href="#collection" class="inline-block bg-white text-patch-900 hover:bg-patch-50 px-8 py-3 rounded-none font-medium transition duration-300 text-sm tracking-wide uppercase border border-transparent hover:border-white">
+                    Shop The Collection
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features / Values -->
+    <section class="py-12 bg-white border-b border-patch-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-4">
+                    <i data-lucide="leaf" class="h-8 w-8 mx-auto text-patch-600 mb-3"></i>
+                    <h3 class="font-serif text-lg text-patch-900 mb-2">Sustainable Fabrics</h3>
+                    <p class="text-gray-500 text-sm font-light">Organic cotton, linen, and recycled blends carefully selected for longevity.</p>
+                </div>
+                <div class="p-4">
+                    <i data-lucide="map-pin" class="h-8 w-8 mx-auto text-patch-600 mb-3"></i>
+                    <h3 class="font-serif text-lg text-patch-900 mb-2">Locally Loved</h3>
+                    <p class="text-gray-500 text-sm font-light">Proudly serving the Guelph community from our boutique on Wyndham St.</p>
+                </div>
+                <div class="p-4">
+                    <i data-lucide="heart-handshake" class="h-8 w-8 mx-auto text-patch-600 mb-3"></i>
+                    <h3 class="font-serif text-lg text-patch-900 mb-2">Personal Styling</h3>
+                    <p class="text-gray-500 text-sm font-light">Visit us in-store for a curated fitting experience tailored to you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals / Collection -->
+    <section id="collection" class="py-20 bg-patch-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-10">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-serif text-patch-900">The Green Edit</h2>
+                    <p class="mt-2 text-gray-500 font-light">Latest arrivals for the season.</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center text-patch-700 hover:text-patch-900 transition text-sm font-medium">
+                    View All <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+                </a>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] bg-gray-200 mb-4">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Olive Coat" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <button onclick="addToCart()" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-patch-800 hover:bg-patch-800 hover:text-white transition translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i data-lucide="plus" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-serif text-patch-900">The Speed River Trench</h3>
+                    <p class="text-gray-500 text-sm mb-2">Olive Green</p>
+                    <span class="text-patch-800 font-medium">$185.00</span>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] bg-gray-200 mb-4">
+                        <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Linen Dress" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <button onclick="addToCart()" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-patch-800 hover:bg-patch-800 hover:text-white transition translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i data-lucide="plus" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-serif text-patch-900">Arboretum Linen Midi</h3>
+                    <p class="text-gray-500 text-sm mb-2">Sage</p>
+                    <span class="text-patch-800 font-medium">$120.00</span>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] bg-gray-200 mb-4">
+                        <img src="https://images.unsplash.com/photo-1563178406-4cdc2923acbc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Silk Blouse" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <button onclick="addToCart()" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-patch-800 hover:bg-patch-800 hover:text-white transition translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i data-lucide="plus" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-serif text-patch-900">Wyndham Silk Blouse</h3>
+                    <p class="text-gray-500 text-sm mb-2">Emerald</p>
+                    <span class="text-patch-800 font-medium">$95.00</span>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden aspect-[3/4] bg-gray-200 mb-4">
+                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Knit Sweater" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <span class="absolute top-4 left-4 bg-patch-800 text-white text-xs px-2 py-1 uppercase tracking-wide">Best Seller</span>
+                        <button onclick="addToCart()" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg text-patch-800 hover:bg-patch-800 hover:text-white transition translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100">
+                            <i data-lucide="plus" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                    <h3 class="text-lg font-serif text-patch-900">The Woolwich Knit</h3>
+                    <p class="text-gray-500 text-sm mb-2">Forest Green</p>
+                    <span class="text-patch-800 font-medium">$145.00</span>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                 <a href="#" class="inline-flex items-center text-patch-700 hover:text-patch-900 transition text-sm font-medium">
+                    View All Products <i data-lucide="arrow-right" class="ml-2 h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Location Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Boutique Interior" class="w-full h-auto rounded-sm shadow-xl object-cover grayscale-[20%]">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <span class="text-patch-500 font-semibold tracking-wider uppercase text-sm mb-2 block">Our Story</span>
+                    <h2 class="text-4xl font-serif text-patch-900 mb-6">Rooted in Guelph</h2>
+                    <p class="text-gray-600 mb-6 font-light leading-relaxed">
+                        Located in the historic downtown core of Guelph, <strong>The Patch</strong> was born from a love of slow fashion and the natural beauty of Ontario. We believe clothing should be an investment in yourself and the planet.
+                    </p>
+                    <p class="text-gray-600 mb-8 font-light leading-relaxed">
+                        Every piece in our boutique is hand-selected to match our signature aesthetic: minimal, timeless, and effortlessly elegant. Come visit us and find your perfect fit.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#visit" class="px-6 py-3 bg-patch-800 text-white font-medium text-sm text-center hover:bg-patch-700 transition">Visit The Boutique</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aesthetic Banner -->
+    <section class="relative h-64 md:h-80 bg-fixed bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1518550687729-0162591f7a82?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+        <div class="absolute inset-0 bg-patch-900/50 flex items-center justify-center">
+            <h2 class="text-white font-serif text-3xl md:text-5xl italic text-center px-4">"Style that feels like nature."</h2>
+        </div>
+    </section>
+
+    <!-- Footer / Location -->
+    <footer id="visit" class="bg-patch-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <a href="#" class="font-serif text-2xl font-semibold tracking-tight text-white mb-4 block">
+                        The Patch<span class="text-patch-400">.</span>
+                    </a>
+                    <p class="text-patch-200 text-sm font-light leading-relaxed">
+                        Modern women's boutique offering sustainable, minimalist fashion in Guelph, Ontario.
+                    </p>
+                </div>
+
+                <!-- Visit -->
+                <div>
+                    <h4 class="text-white font-medium mb-4 uppercase text-xs tracking-wider">Visit Us</h4>
+                    <p class="text-patch-200 text-sm font-light mb-1">123 Wyndham Street North</p>
+                    <p class="text-patch-200 text-sm font-light mb-1">Guelph, ON N1H 4E9</p>
+                    <p class="text-patch-200 text-sm font-light">Canada</p>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h4 class="text-white font-medium mb-4 uppercase text-xs tracking-wider">Hours</h4>
+                    <ul class="text-patch-200 text-sm font-light space-y-1">
+                        <li class="flex justify-between w-32"><span>Mon - Fri</span> <span>10am - 7pm</span></li>
+                        <li class="flex justify-between w-32"><span>Saturday</span> <span>10am - 6pm</span></li>
+                        <li class="flex justify-between w-32"><span>Sunday</span> <span>11am - 5pm</span></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-medium mb-4 uppercase text-xs tracking-wider">Stay in the Loop</h4>
+                    <form onsubmit="event.preventDefault(); alert('Thanks for subscribing!');" class="flex flex-col gap-2">
+                        <input type="email" placeholder="Your email address" class="bg-patch-800 border-none text-white placeholder-patch-400 text-sm p-3 focus:ring-1 focus:ring-patch-400 outline-none w-full">
+                        <button type="submit" class="bg-patch-600 text-white text-sm font-medium uppercase tracking-wide py-2 hover:bg-patch-500 transition">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-patch-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-patch-400">
+                <p>&copy; 2023 The Patch Boutique. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition">Instagram</a>
+                    <a href="#" class="hover:text-white transition">Facebook</a>
+                    <a href="#" class="hover:text-white transition">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Simple Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-white border border-patch-100 shadow-xl p-4 rounded-md transform translate-y-24 transition-transform duration-300 z-50 flex items-center gap-3">
+        <div class="bg-patch-100 p-2 rounded-full text-patch-700">
+            <i data-lucide="check" class="h-4 w-4"></i>
+        </div>
+        <div>
+            <h4 class="text-sm font-medium text-gray-900">Added to Bag</h4>
+            <p class="text-xs text-gray-500">The item has been added to your cart.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Cart Logic
+        let cartItems = 0;
+        const cartCountEl = document.getElementById('cart-count');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function addToCart() {
+            cartItems++;
+            cartCountEl.innerText = cartItems;
+            
+            // Show badge with animation
+            cartCountEl.classList.remove('opacity-0');
+            cartCountEl.classList.add('scale-110');
+            setTimeout(() => cartCountEl.classList.remove('scale-110'), 200);
+
+            // Show Toast
+            toast.classList.remove('translate-y-24');
+            
+            if (toastTimeout) clearTimeout(toastTimeout);
+            
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24');
+            }, 3000);
+        }
+
+        function toggleCart() {
+            if(cartItems === 0) {
+                alert("Your shopping bag is empty.");
+            } else {
+                alert(`You have ${cartItems} items in your bag. Proceeding to checkout...`);
+            }
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('h-20', 'h-16');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('h-16', 'h-20');
+            }
+        });
+    </script>
+</body>
+</html>
